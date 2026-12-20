@@ -1494,6 +1494,7 @@ textarea {
         height: 200px;
     }
 }
+<<<<<<< HEAD
 /* Institute Name - Large */
 .hero-tag {
     font-size: clamp(28px, 4.5vw, 54px);
@@ -1837,3 +1838,5 @@ textarea {
         height: 280px;
     }
 }
+=======
+>>>>>>> origin/main
