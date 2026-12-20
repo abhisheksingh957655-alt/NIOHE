@@ -312,7 +312,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 console.log(
     "Narsimha Institute Website Loaded Successfully!"
 );
-<<<<<<< HEAD
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -328,5 +327,3 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
     revealObserver.observe(element);
 });
-=======
->>>>>>> origin/main
