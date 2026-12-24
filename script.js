@@ -327,3 +327,22 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
     revealObserver.observe(element);
 });
+
+/* CHRISTMAS SNOW ANIMATION */
+
+const snowContainer = document.getElementById("christmasSnow");
+
+if (snowContainer) {
+    for (let i = 0; i < 35; i++) {
+        const snow = document.createElement("span");
+
+        snow.className = "christmas-snowflake";
+        snow.innerHTML = "❄";
+        snow.style.left = Math.random() * 100 + "%";
+        snow.style.fontSize = (10 + Math.random() * 12) + "px";
+        snow.style.animationDuration = (4 + Math.random() * 6) + "s";
+        snow.style.animationDelay = (Math.random() * 5) + "s";
+
+        snowContainer.appendChild(snow);
+    }
+}

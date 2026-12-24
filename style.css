@@ -1837,3 +1837,111 @@ textarea {
         height: 280px;
     }
 }
+
+/* CHRISTMAS WEBSITE DECORATION */
+
+#christmas-decoration {
+    position: relative;
+    overflow: hidden;
+    z-index: 5;
+    background: linear-gradient(120deg, #073b27, #0b5a35, #102b50);
+    color: white;
+    text-align: center;
+    padding: 18px 12px;
+    border-bottom: 3px solid #e8bd45;
+}
+
+.christmas-lights {
+    height: 9px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #ff3333 0 8px,
+        transparent 8px 25px,
+        #ffe066 25px 33px,
+        transparent 33px 50px,
+        #35e88a 50px 58px,
+        transparent 58px 75px
+    );
+    animation: lightGlow 1s infinite alternate;
+}
+
+@keyframes lightGlow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+.christmas-wish {
+    position: relative;
+    z-index: 3;
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffe18a;
+    text-shadow: 0 0 12px rgba(255,215,0,.5);
+    animation: christmasGlow 2s infinite alternate;
+}
+
+.christmas-wish span {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 7px;
+}
+
+.christmas-icons {
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+@keyframes christmasGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.025); }
+}
+
+.christmas-corner {
+    position: absolute;
+    bottom: 5px;
+    font-size: 38px;
+    animation: santaBounce 2s infinite alternate;
+}
+
+.christmas-left { left: 20px; }
+.christmas-right { right: 20px; }
+
+@keyframes santaBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-9px); }
+}
+
+/* SNOWFALL */
+.christmas-snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.christmas-snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: snowFall linear infinite;
+    opacity: .85;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(180px) rotate(360deg);
+    }
+}
+
+@media(max-width:600px) {
+    .christmas-wish { font-size: 22px; }
+    .christmas-wish span { font-size: 12px; }
+    .christmas-corner { font-size: 25px; }
+}
