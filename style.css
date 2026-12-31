@@ -1838,3 +1838,158 @@ textarea {
     }
 }
 
+
+/* ===================================
+   NEW YEAR 2027 FULL WEBSITE THEME
+=================================== */
+
+.newyear-banner {
+    position: relative;
+    width: 100%;
+    min-height: 245px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+    text-align: center;
+    color: #fff;
+    background:
+        radial-gradient(circle at 50% 0%, #65501a 0%, transparent 45%),
+        linear-gradient(125deg, #071326, #142b46, #080e1d);
+    border-top: 3px solid #d9b34b;
+    border-bottom: 3px solid #d9b34b;
+}
+
+.newyear-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 198, 70, .18),
+        transparent 65%
+    );
+    animation: nyGlow 3s ease-in-out infinite alternate;
+}
+
+.newyear-content {
+    position: relative;
+    z-index: 2;
+}
+
+.newyear-small {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #f5d477;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.newyear-emoji {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.newyear-content h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    line-height: 1.2;
+    font-weight: 900;
+    color: white;
+    margin: 8px 0;
+    text-shadow: 0 0 18px rgba(255, 205, 90, .45);
+}
+
+.newyear-content h1 span {
+    color: #ffda70;
+    display: inline-block;
+    animation: nyYearGlow 1.8s infinite alternate;
+}
+
+.newyear-content p {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 12px auto;
+}
+
+.newyear-bottom {
+    color: #f5d477;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+@keyframes nyGlow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+@keyframes nyYearGlow {
+    from { text-shadow: 0 0 5px #e4b94e; }
+    to { text-shadow: 0 0 25px #ffdc78; }
+}
+
+/* GOLDEN CONFETTI */
+#newyear-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ny-confetti {
+    position: absolute;
+    top: -15px;
+    width: 7px;
+    height: 12px;
+    border-radius: 2px;
+    opacity: .85;
+    animation: nyFall linear infinite;
+}
+
+@keyframes nyFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+/* GOLDEN DECORATIVE LIGHTS */
+body {
+    background-image:
+        radial-gradient(circle, rgba(239,190,75,.12) 1px, transparent 2px);
+    background-size: 45px 45px;
+}
+
+@media(max-width:600px) {
+    .newyear-banner {
+        min-height: 215px;
+        padding: 28px 12px;
+    }
+
+    .newyear-small {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .newyear-content p {
+        font-size: 12px;
+    }
+
+    .newyear-bottom {
+        font-size: 11px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .newyear-glow,
+    .newyear-content h1 span,
+    .ny-confetti {
+        animation: none;
+    }
+}

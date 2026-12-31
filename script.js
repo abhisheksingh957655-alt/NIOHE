@@ -328,3 +328,36 @@ document.querySelectorAll(".reveal").forEach(element => {
     revealObserver.observe(element);
 });
 
+
+/* NEW YEAR 2027 CONFETTI EFFECT */
+
+(function () {
+    const container = document.getElementById("newyear-effects");
+
+    if (!container) return;
+
+    const colors = [
+        "#f8d46a",
+        "#ffffff",
+        "#e63946",
+        "#20c997",
+        "#f0a500"
+    ];
+
+    for (let i = 0; i < 55; i++) {
+        const piece = document.createElement("span");
+
+        piece.className = "ny-confetti";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (6 + Math.random() * 8) + "s";
+
+        piece.style.animationDelay =
+            (-Math.random() * 12) + "s";
+
+        container.appendChild(piece);
+    }
+})();
