@@ -5,85 +5,64 @@
 ========================================== */
 
 
-/* 1. MOBILE NAVIGATION MENU */
+/* MOBILE NAVIGATION - FIXED */
 
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
 if (menuToggle && navigation) {
 
-    menuToggle.addEventListener("click", function () {
+    function closeMenu() {
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
 
-        navigation.classList.toggle("active");
+    function openMenu() {
+        navigation.classList.add("active");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation");
+        menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    }
 
-        const isOpen = navigation.classList.contains("active");
+    menuToggle.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        if (navigation.classList.contains("active")) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
 
-        menuToggle.innerHTML = isOpen
-            ? '<i class="fa-solid fa-xmark"></i>'
-            : '<i class="fa-solid fa-bars"></i>';
+    navigation.addEventListener("click", function (event) {
+        event.stopPropagation();
 
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
-        );
+        if (event.target.closest("a")) {
+            closeMenu();
+        }
+    });
 
+    document.addEventListener("click", function (event) {
+        if (
+            navigation.classList.contains("active") &&
+            !navigation.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) {
+            closeMenu();
+        }
     });
 
 }
 
-
-/* 2. CLOSE MENU AFTER CLICKING NAVIGATION LINK */
-
-const navLinks = document.querySelectorAll(".nav-link");
-
-navLinks.forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        if (navigation && menuToggle) {
-
-            navigation.classList.remove("active");
-
-            menuToggle.innerHTML =
-                '<i class="fa-solid fa-bars"></i>';
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation"
-            );
-
-        }
-
-    });
-
-});
-
-
-/* 3. CLOSE MENU WHEN CLICKING OUTSIDE */
-
-document.addEventListener("click", function (event) {
-
-    if (
-        navigation &&
-        menuToggle &&
-        !navigation.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
-
-        navigation.classList.remove("active");
-
-        menuToggle.innerHTML =
-            '<i class="fa-solid fa-bars"></i>';
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
 
 
 /* 4. DYNAMIC COPYRIGHT YEAR */
