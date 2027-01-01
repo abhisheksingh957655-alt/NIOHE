@@ -2026,3 +2026,71 @@ body {
     }
 
 }
+
+/* FRESHER WINNERS SECTION */
+.fresher-section {
+    padding: 80px 20px;
+    background: #f5f8ff;
+}
+
+.fresher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    max-width: 850px;
+    margin: 40px auto 0;
+}
+
+.fresher-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: 0.4s ease;
+}
+
+.fresher-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.fresher-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.fresher-card h3 {
+    color: #142c50;
+    font-size: 23px;
+    margin: 22px 10px 8px;
+}
+
+.fresher-card p {
+    color: #1769d2;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .fresher-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 25px;
+    }
+
+    .fresher-card img {
+        height: 350px;
+    }
+
+    .fresher-section {
+        padding: 55px 15px;
+    }
+}
